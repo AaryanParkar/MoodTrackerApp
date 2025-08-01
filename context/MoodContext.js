@@ -68,7 +68,7 @@ export function MoodProvider({ children }) {
     const loadMoods = async () => {
         try {
             dispatch({ type: ACTIONS.SET_LOADING, payload: true });
-            const storedMoods = await AsyncStorage.getItem('moods');
+            const storedMoods = await AsyncStorage.getItem('MOOD_ENTRIES');
             if (storedMoods) {
                 const parsedMoods = JSON.parse(storedMoods);
                 dispatch({ type: ACTIONS.SET_MOODS, payload: parsedMoods });
@@ -101,7 +101,7 @@ export function MoodProvider({ children }) {
             const updatedMoods = [newMoodEntry, ...state.moods];
 
             // Save to AsyncStorage
-            await AsyncStorage.setItem('moods', JSON.stringify(updatedMoods));
+            await AsyncStorage.setItem('MOOD_ENTRIES', JSON.stringify(updatedMoods));
 
             // Update state
             dispatch({ type: ACTIONS.ADD_MOOD, payload: newMoodEntry });

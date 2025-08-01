@@ -1,5 +1,5 @@
 import React from "react";
-import { FlatList, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, FlatList, SafeAreaView } from "react-native";
 import Card from "../../components/Card";
 import EmptyState from "../../components/EmptyState";
 import { palette } from "../../constants/Colors";
@@ -17,7 +17,7 @@ export default function HistoryScreen() {
   };
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container}>
       <Text style={styles.header}>Mood History</Text>
       {moods.length === 0 ? (
         <EmptyState
@@ -31,24 +31,20 @@ export default function HistoryScreen() {
           keyExtractor={(item) => item.id}
           renderItem={({ item }) => (
             <Card style={styles.entry}>
-              <View style={styles.row}>
-                <Text style={styles.mood}>
-                  {typeof item.mood === "object" && item.mood !== null
-                    ? item.mood.emoji
-                    : item.mood || "❓"}
-                </Text>
-                <View style={styles.info}>
-                  <Text style={styles.label}>{getLabel(item.mood)}</Text>
-                  <Text style={styles.date}>{item.date}</Text>
-                </View>
-              </View>
+              <Text style={styles.mood}>
+                {typeof item.mood === "object" && item.mood !== null
+                  ? item.mood.emoji
+                  : item.mood || "❓"}
+              </Text>
+              <Text style={styles.label}>{getLabel(item.mood)}</Text>
+              <Text style={styles.date}>{item.date}</Text>
               {item.note ? <Text style={styles.note}>📝 {item.note}</Text> : null}
             </Card>
           )}
           contentContainerStyle={{ paddingBottom: 24 }}
         />
       )}
-    </View>
+    </SafeAreaView>
   );
 }
 
@@ -64,21 +60,13 @@ const styles = StyleSheet.create({
     color: palette.primary,
     marginBottom: 24,
     top: 20,
-    //textAlign: "center" 
   },
   entry: {
     marginBottom: 12
   },
-  row: {
-    flexDirection: "row",
-    alignItems: "center"
-  },
   mood: {
     fontSize: 32,
     marginRight: 12
-  },
-  info: {
-    flex: 1
   },
   label: {
     fontSize: 16,

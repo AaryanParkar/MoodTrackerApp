@@ -1,6 +1,6 @@
-import { Link } from "expo-router";
 import React from "react";
-import { FlatList, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, FlatList, SafeAreaView } from "react-native";
+import { Link } from "expo-router";
 import Card from "../../components/Card";
 import EmptyState from "../../components/EmptyState";
 import PrimaryButton from "../../components/PrimaryButton";
@@ -21,16 +21,10 @@ export default function HomeScreen() {
   const { moods, getTodaysMood } = useMood();
   const todayMood = getTodaysMood();
 
-  // React.useEffect(() => {
-  //   AsyncStorage.clear();
-  // }, []);
-
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container}>
       <Text style={styles.header}>Mood Tracker</Text>
-
       <Text style={styles.sectionTitle}>Today's Mood</Text>
-
       {todayMood ? (
         <Card style={{ marginBottom: 24 }}>
           <Text style={styles.todayMoodText}>
@@ -41,21 +35,16 @@ export default function HomeScreen() {
           ) : null}
         </Card>
       ) : (
-        <View style={[dashedBorder, { marginBottom: 24, top: 10 }]}>
-          <Text style={styles.emptyToday}>
-            No mood logged yet{"\n"}How are you feeling today?
-          </Text>
-        </View>
+        <Text style={[dashedBorder, { marginBottom: 24, top: 10 }]}>
+          No mood logged yet{"\n"}How are you feeling today?
+        </Text>
       )}
-
       {!todayMood && (
         <Link href="/log-mood" asChild>
           <PrimaryButton title="Log Today's Mood" />
         </Link>
       )}
-
       <Text style={[styles.sectionTitle, { marginTop: 32 }]}>Recent Moods</Text>
-
       {moods.length === 0 ? (
         <EmptyState
           iconName="bar-chart"
@@ -67,11 +56,10 @@ export default function HomeScreen() {
           data={moods.slice(0, 5)}
           keyExtractor={(item) => item.id}
           renderItem={({ item }) => {
-            // Support both object and string for backward compatibility
-            const moodObj = typeof item.mood === "object" && item.mood !== null
-              ? item.mood
-              : MOODS.find((m) => m.emoji === item.mood) || {};
-
+            const moodObj =
+              typeof item.mood === "object" && item.mood !== null
+                ? item.mood
+                : MOODS.find((m) => m.emoji === item.mood) || {};
             return (
               <Card style={styles.entry}>
                 <Text style={styles.mood}>{moodObj.emoji || item.mood || "❓"}</Text>
@@ -83,10 +71,9 @@ export default function HomeScreen() {
           contentContainerStyle={{ paddingBottom: 24 }}
         />
       )}
-    </View>
+    </SafeAreaView>
   );
 }
-
 const styles = StyleSheet.create({
   container: {
     flex: 1,
