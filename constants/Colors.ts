@@ -6,6 +6,18 @@
 const tintColorLight = '#0a7ea4';
 const tintColorDark = '#fff';
 
+export const palette = {
+  primary: '#5e60ce',
+  background: '#f9f9f9',
+  text: "#111111",
+  textDark: '#222',
+  textMedium: '#444',
+  textLight: '#555',
+  border: '#ccc',
+  cardBackground: '#fff',
+  disabled: '#d3d3d3',
+};
+
 export const Colors = {
   light: {
     text: '#11181C',
